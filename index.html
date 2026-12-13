@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKY LAUNDRY - Data Pesanan</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f0f9ff;
+    color: #23445e;
+}
+
+header {
+    background: linear-gradient(135deg, #7dd3fc, #0284c7);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+h2 {
+    color: #0369a1;
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #bae6fd66;
+    border: 1px solid #e0f2fe;
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #7c9bb0;
+    font-size: 13px;
+}
+
+.card h3 {
+    color: #0284c7;
+    font-size: 27px;
+    margin-top: 5px;
+}
+
+.table-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px #bae6fd66;
+    overflow-x: auto;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 10px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 14px;
+    text-align: left;
+    font-size: 12px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #eaf4fa;
+    font-size: 12px;
+}
+
+.status {
+    background: #e0f2fe;
+    color: #0284c7;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.hapus {
+    background: #fb7185;
+    margin-top: 5px;
+}
+
+footer {
+    text-align: center;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 25px 10px;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .table-box {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div style="font-size:45px;">🧺</div>
+    <h1>SKY LAUNDRY</h1>
+    <p>Sistem Informasi Manajemen Laundry</p>
+    <p>Berbasis Cloud Computing | KELOMPOK 6</p>
+</header>
+
+<div class="container">
+
+    <h2>✨ Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📦</div>
+            <p>Total Pesanan</p>
+            <h3 id="total">0</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">⏳</div>
+            <p>Menunggu</p>
+            <h3 id="menunggu">0</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🫧</div>
+            <p>Diproses</p>
+            <h3 id="proses">0</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">✅</div>
+            <p>Selesai</p>
+            <h3 id="selesai">0</h3>
+        </div>
+
+    </div>
+
+    <div class="table-box">
+
+        <h2>📋 Data Pesanan Laundry</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Telepon</th>
+                    <th>Berat</th>
+                    <th>Total Biaya</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="data"></tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    <h3>SKY LAUNDRY 💙</h3>
+    <p>Sistem Informasi Manajemen Laundry Berbasis Cloud Computing</p>
+    <p>© 2026 Kelompok 6</p>
+</footer>
+
+<script>
+
+let pesanan = JSON.parse(localStorage.getItem("pesanan")) || [];
+
+function ubahStatus(index) {
+
+    let status = ["Menunggu", "Diproses", "Selesai"];
+    let posisi = status.indexOf(pesanan[index].status);
+
+    pesanan[index].status =
+        status[(posisi + 1) % status.length];
+
+    simpan();
+    tampilkan();
+}
+
+function hapusPesanan(index) {
+
+    if (confirm("Yakin ingin menghapus pesanan?")) {
+        pesanan.splice(index, 1);
+        simpan();
+        tampilkan();
+    }
+}
+
+function simpan() {
+    localStorage.setItem("pesanan", JSON.stringify(pesanan));
+}
+
+function aman(teks) {
+    return String(teks).replace(/[&<>"']/g, function(c) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c];
+    });
+}
+
+function tampilkan() {
+
+    pesanan = JSON.parse(localStorage.getItem("pesanan")) || [];
+
+    let html = "";
+
+    pesanan.forEach((p, i) => {
+
+        html += `
+        <tr>
+            <td>${i + 1}</td>
+            <td>${aman(p.nama)}</td>
+            <td>${aman(p.telepon)}</td>
+            <td>${p.berat} Kg</td>
+            <td>Rp${p.total.toLocaleString("id-ID")}</td>
+            <td><span class="status">${aman(p.status)}</span></td>
+            <td>
+                <button onclick="ubahStatus(${i})">Ubah</button>
+                <button class="hapus" onclick="hapusPesanan(${i})">Hapus</button>
+            </td>
+        </tr>`;
+
+    });
+
+    document.getElementById("data").innerHTML = html;
+
+    document.getElementById("total").innerText = pesanan.length;
+
+    document.getElementById("menunggu").innerText =
+        pesanan.filter(p => p.status === "Menunggu").length;
+
+    document.getElementById("proses").innerText =
+        pesanan.filter(p => p.status === "Diproses").length;
+
+    document.getElementById("selesai").innerText =
+        pesanan.filter(p => p.status === "Selesai").length;
+}
+
+window.addEventListener("storage", function(e) {
+    if (e.key === "pesanan") {
+        tampilkan();
+    }
+});
+
+tampilkan();
+
+</script>
+
+</body>
+</html>
